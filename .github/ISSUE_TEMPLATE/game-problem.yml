@@ -1,0 +1,38 @@
+name: Game problem
+description: A game that crashes, freezes, looks wrong, sounds wrong or runs slowly
+labels: ["game"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: The game's name and region (e.g. GoldenEye 007, USA)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Magnus Opus N64 version
+      description: Shown on the menu's System page
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What goes wrong, and where in the game (level, menu, after how long)
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings you changed
+      description: Anything you changed from the defaults, for this game or all games (renderer, resolution, filters...)
+  - type: textarea
+    id: log
+    attributes:
+      label: log.txt
+      description: Attach /dev_hdd0/magnusopus-n64/log.txt from right after the problem (drag the file in here). A save state just before it (states/ folder) helps too.
+  - type: markdown
+    attributes:
+      value: "Please don't attach or link ROM files."
