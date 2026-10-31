@@ -118,6 +118,11 @@ The **[full guide](GUIDE.md)** covers where to put your games, the game list, th
 shortcut, all the settings, and how saves work (including bringing your own save files over).
 
 ## Known issues
+> **Please note:** every game in the list was started on a real PS3 and played for about a minute
+> (menus, intros and the first part of play) by an automatic test - not played through from start to
+> finish. Problems can still show up later in a game. If you run into one, please
+> [report it](../../issues/new/choose) so it can be fixed.
+
 - A few games have small graphics glitches - for example thin lines in Monster Truck Madness 64's gauges,
   missing pause menu text in Ken Griffey Jr.'s MLB, and Wipeout 64's right edge.
 - Some very busy scenes run slower than on a real N64 (GoldenEye's bigger explosions, for example).
