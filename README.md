@@ -1,6 +1,8 @@
 # Magnus Opus N64
 
-A Nintendo 64 emulator for the PlayStation 3, written from scratch by SuperGhetto. It uses the
+**Written by Claude Opus 5.5, Directed by SuperGhetto**
+
+A Nintendo 64 emulator for the PlayStation 3, written from scratch. It uses the
 PS3's own hardware for the work: the N64 CPU is recompiled for the PS3's main processor, the N64's
 graphics and sound processor runs on the SPUs, and pictures are drawn by the PS3's GPU at twice the
 N64's resolution or more.
