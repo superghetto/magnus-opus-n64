@@ -9,6 +9,67 @@ N64's resolution or more.
 
 No code from other emulators is used. No games are included: you need your own ROM files.
 
+## Features at a glance
+
+### Built for the PS3's hardware
+- **CPU recompiler.** The N64's processor code is translated into native PS3 (Cell PPU) code as the
+  game runs - several times faster than interpreting it, with the same cycle timing as the exact
+  interpreter.
+- **The N64's signal processor on the SPUs.** The RSP (graphics and sound microcode) runs on one of the
+  Cell's SPUs, in real time, alongside the main processor.
+- **Fast graphics (HLE).** The common N64 graphics microcodes (Fast3D, F3DEX, F3DEX2, S2DEX and their
+  variants) are run directly on an SPU, with anything unusual handed to the full RSP emulation.
+- **Drawn by the PS3's GPU.** The RSX graphics chip draws every frame at 2x the N64's resolution by default
+  (1280x960) and up to 4x (2560x1920), with anti-aliasing. A pixel-exact software renderer, spread over
+  several SPUs, is there too.
+- **Runs at real N64 speed.** Most games play at the frame rate they had on the original console or
+  better (many N64 games were made to run at 20-30 frames a second).
+
+### Multiplayer and controllers
+- **Up to 4 players** - each extra PS3 controller becomes N64 controller 2, 3 or 4, in the order the
+  PS3 numbers them, for the N64's multiplayer games.
+- **Full button mapping** - choose which PS3 button presses each N64 button.
+- **Analog stick tuning** - dead zone and stick range, so the stick feels like the N64's.
+- **Dual analog** for GoldenEye and Perfect Dark's two-stick control styles: the right stick works as the
+  second stick.
+- **Rumble Pak** - the PS3 controller vibrates when a game uses it, with three strengths.
+- **Controller Pak** - games that save to the memory card get a formatted one, automatically, per game.
+- The **C buttons** are on the right stick (and on Triangle / Circle), **Z** on L2 or R2.
+
+### Saving
+- **Every cartridge save type:** EEPROM (4 Kbit and 16 Kbit), SRAM, FlashRAM and Controller Pak - picked
+  automatically for each game.
+- **Save states: 10 slots per game**, saved and loaded in a second with Select + R1 / Select + L1.
+- **Resume games** - going back to the game list remembers where you were; the game continues from there.
+- **Standard save files** - the same raw format most N64 emulators use, so you can bring your saves over.
+
+### Picture
+- **Display filters:** sharp, pixel, smooth, scanlines, CRT with a shadow mask and curved CRT, with
+  adjustable scanlines, mask strength and tube curvature.
+- **Aspect ratio:** 4:3, 4:3 sharp (whole-number scaling) or 16:9 stretched.
+- **Brightness, colour and zoom** (crop the black borders many games leave).
+- **Original 16-bit colour** - the N64's own colour depth and dither pattern, if you want it exactly as it
+  looked on a CRT.
+- **Sharp 2D** - text, sprites and HUDs redrawn at twice the detail.
+- **HD texture packs** - GLideN64 / Rice PNG packs, used as they are.
+- **Seamless 3D** - the small gaps N64 games leave between polygons are closed at high resolution.
+- **On-screen speed display** and **screenshots** (Select + L2).
+
+### Convenience
+- **Fast-forward** - hold Select + R2 to get past slow parts.
+- **A modern game list** - favourites, recently played, jump by letter, a picture for each game (taken
+  from your own play), and your last game remembered.
+- **Per-game settings** - any setting can be changed for one game only.
+- **ROM patches** - put `.ips` / `.bps` patches (translations, mods) next to a game; each shows up as its own
+  entry in the list.
+- **Cheat codes** in GameShark format, from cheat files you add yourself (none are included).
+- **Games from the hard drive, a USB drive or inside `.zip` files**, in every ROM byte order.
+- **Menu in 13 languages** - English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Russian,
+  Japanese, Korean, Simplified and Traditional Chinese (or follow the PS3's own language).
+- **Original menu music** - three songs written for Magnus Opus (or silence).
+- **Customisable shortcuts** - every Select + button shortcut can be moved to another button.
+- **PAL and NTSC games**, each at its own 50 / 60 Hz timing; the 4 MB Expansion Pak is built in.
+
 ## Download
 Get the newest version from the [Releases page](../../releases/latest): download
 `MagnusOpusN64-<version>.zip`, unzip it and install the `.pkg` inside (see Installing below).
