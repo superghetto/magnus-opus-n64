@@ -11,7 +11,7 @@ N64's resolution or more.
 
 No code from other emulators is used. No games are included: you need your own ROM files.
 
-<p align="center"><b>266 of 267 tested games play</b> - see the <a href="GAMES.md">full games list</a><br>
+<p align="center"><b>289 of 290 tested games play</b> - see the <a href="GAMES.md">full games list</a><br>
 <a href="../../releases/latest"><b>Download the latest version</b></a> · <a href="GUIDE.md">Guide</a> · <a href="../../issues">Report a problem</a></p>
 
 ## Screenshots
