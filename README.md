@@ -6,12 +6,12 @@
 
 A Nintendo 64 emulator for the PlayStation 3, coded from the ground up. It uses the
 PS3's own hardware for the work: the N64 CPU is recompiled for the PS3's main processor, the N64's
-graphics and sound processor runs on the SPUs, and pictures are drawn by the PS3's GPU at twice the
-N64's resolution or more.
+graphics and sound processor runs on the SPUs, and pictures are drawn by the PS3's GPU at two to four
+times the N64's resolution.
 
 No code from other emulators is used. No games are included: you need your own ROM files.
 
-<p align="center"><b>289 of 290 tested games play</b> - see the <a href="GAMES.md">full games list</a><br>
+<p align="center"><b>290 of 290 tested games play</b> - see the <a href="GAMES.md">full games list</a><br>
 <a href="../../releases/latest"><b>Download the latest version</b></a> · <a href="GUIDE.md">Guide</a> · <a href="../../issues">Report a problem</a></p>
 
 ## Screenshots
@@ -46,8 +46,8 @@ Real captures from a PS3, at the default settings (2x resolution):
   Cell's SPUs, in real time, alongside the main processor.
 - **Fast graphics (HLE).** The common N64 graphics microcodes (Fast3D, F3DEX, F3DEX2, S2DEX and their
   variants) are run directly on an SPU, with anything unusual handed to the full RSP emulation.
-- **Drawn by the PS3's GPU.** The RSX graphics chip draws every frame at 2x the N64's resolution by default
-  (1280x960) and up to 4x (2560x1920), with anti-aliasing. A pixel-exact software renderer, spread over
+- **Drawn by the PS3's GPU.** The RSX graphics chip draws every frame at 2x to 4x the N64's resolution -
+  chosen automatically per game (about 200 games at 4x) - with anti-aliasing. A pixel-exact software renderer, spread over
   several SPUs, is there too.
 - **Runs at real N64 speed.** Most games play at the frame rate they had on the original console or
   better (many N64 games were made to run at 20-30 frames a second).
@@ -77,7 +77,7 @@ Real captures from a PS3, at the default settings (2x resolution):
 - **Brightness, colour and zoom** (crop the black borders many games leave).
 - **Original 16-bit colour** - the N64's own colour depth and dither pattern, if you want it exactly as it
   looked on a CRT.
-- **Sharp 2D** - text, sprites and HUDs redrawn at twice the detail.
+- **Sharp 2D** - text, HUDs, icons and sprites enlarged smoothly but faithfully to the N64's own art.
 - **HD texture packs** - GLideN64 / Rice PNG packs, used as they are.
 - **Seamless 3D** - the small gaps N64 games leave between polygons are closed at high resolution.
 - **On-screen speed display** and **screenshots** (Select + L2).
@@ -99,7 +99,8 @@ Real captures from a PS3, at the default settings (2x resolution):
 
 ## Download
 Get the newest version from the [Releases page](../../releases/latest): download
-`MagnusOpusN64-<version>.zip`, unzip it and install the `.pkg` inside (see Installing below).
+`MagnusOpusN64-<version>.zip` and unzip it (see Installing below). Updates after that can be installed from
+the app itself (Settings -> System).
 
 ## Requirements
 - A PS3 that runs homebrew (tested on Cobra CFW 4.93 with webMAN MOD).
@@ -107,11 +108,16 @@ Get the newest version from the [Releases page](../../releases/latest): download
   also inside `.zip` files (the first ROM in the archive).
 
 ## Installing
-1. Copy `MagnusOpusN64.pkg` to a USB drive (or `/dev_hdd0/packages/`) and install it with
-   **Package Manager -> Install Package Files**.
-2. Start **Magnus Opus N64** from the Game column of the XMB.
+The download is laid out like the PS3's own internal drive, so there are two ways to install:
 
-On the first start the app makes its folder, `/dev_hdd0/magnusopus-n64/`.
+**A. Copy the folders (no package install needed)** - copy the *contents* of the zip's `dev_hdd0` folder onto
+the PS3's `/dev_hdd0/` (FTP such as FileZilla to webMAN's FTP server, webMAN's file manager, or a USB file
+manager; allow it to merge), then start **Magnus Opus N64** from the Game column.
+
+**B. Install the package** - copy `MagnusOpusN64-<version>.pkg` to a USB drive (or `/dev_hdd0/packages/`), install
+it with **Package Manager -> Install Package Files**, then start it from the Game column.
+
+Always start it from its own icon in the Game column. Put your games in `/dev_hdd0/magnusopus-n64/roms/`.
 
 ## Using it
 The **[full guide](GUIDE.md)** covers where to put your games, the game list, the controls and every
@@ -123,14 +129,16 @@ shortcut, all the settings, and how saves work (including bringing your own save
 > finish. Problems can still show up later in a game. If you run into one, please
 > [report it](../../issues/new/choose) so it can be fixed.
 
-- A few games have small graphics glitches - for example thin lines in Monster Truck Madness 64's gauges,
-  missing pause menu text in Ken Griffey Jr.'s MLB, and Wipeout 64's right edge.
-- Some very busy scenes run slower than on a real N64 (GoldenEye's bigger explosions, for example).
-- Rarely, after quitting games many times in one session, the PS3's home screen can stop responding:
-  restart the console.
+- **Perfect Dark:** the screens before the title are not shown (the game sets an unusual video window). The game
+  itself plays and looks right.
+- **Kirby 64 - The Crystal Shards:** a faint flicker can still show on a few edges.
+- **Slower spots:** a few very busy scenes can still run a little below the real N64's speed (for example the
+  busiest fights of Killer Instinct Gold).
+- Leaving games and starting new ones many times in a row can very rarely freeze the PS3 a little after the exit
+  (in the final test: 1 freeze in 58 exits). If it happens, restart the PS3.
 
-Found something else? [Open an issue](../../issues/new/choose) and attach `log.txt` - see the guide's
-"Saves and other files" for where it is.
+Found something else? Press **Select + D-pad up** in the game - it saves a problem report (state, picture, log) in
+`/dev_hdd0/magnusopus-n64/reports/` - then [open an issue](../../issues/new/choose) and attach that folder.
 
 ## License
 Magnus Opus N64 is free to download and use. Copyright (c) 2026 SuperGhetto, all rights reserved:

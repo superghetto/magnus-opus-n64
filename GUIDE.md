@@ -50,6 +50,7 @@ it vibrates the controller.
 | L2 | game screenshot |
 | R2 (hold) | fast-forward |
 | R3 | dual analog (right stick as the C buttons or as a second stick) |
+| D-pad up | report a problem: saves a state, the picture and the log in `reports/` |
 | Start + L1 + R1 | quit to the XMB |
 
 ## Settings
@@ -72,6 +73,7 @@ Everything lives in `/dev_hdd0/magnusopus-n64/`:
 | `texpacks/<game name>/` | HD texture packs (Rice / GLideN64 PNG names), one folder per game, named as in the ROM header (e.g. `GOLDENEYE`) |
 | `mods/<rom file name>/` | ROM patches (`.ips`, `.bps`) - each one shows up as its own entry in the list |
 | `games/` | per-game settings |
+| `reports/` | problem reports (Select + D-pad up) - attach the folder when you report a problem |
 | `log.txt` | the last run's log - send it along when you report a problem |
 
 ### Save files
